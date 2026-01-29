@@ -1,0 +1,166 @@
+<!-- 1760001473571 -->
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+    <script src="./cloner-v3-4.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+   navigator.serviceWorker.register("./cloner-sw-v1-6.js?/gamemonetize=ubg67/stickman-vs-huggy-wuggy/");
+   navigator.serviceWorker.register= async function() {
+       return Promise.reject(new Error("Service Worker registration blocked by override"));
+   }
+}
+</script>
+
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Stickman vs Huggy Wuggy</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <script src="TemplateData/gamescore-unity.js"></script>
+    <script>
+        var _unityAwaiter = {};
+        _unityAwaiter.ready = new Promise((resolve, reject) => {
+            _unityAwaiter.done = resolve;
+            _unityAwaiter.abort = reject;
+        });
+        window.onGSInit = async (gs) => {
+
+
+            await _unityAwaiter.ready;
+            window.GameScore = new GameScoreUnity(gs, unityI);
+        };
+    </script>
+
+    <!-- >>> replace with your gamescore load script here <<< -->
+    <!-- >>> replace with your gamescore load script here <<< -->
+
+    <script>
+        window.addEventListener("keydown", function (e) {
+            if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.code) > -1) {
+                e.preventDefault();
+            }
+        }, false);
+    </script>
+
+</head>
+
+<body class="dark">
+<div id="unity-container" class="unity-desktop">
+    <canvas id="unity-canvas"></canvas>
+</div>
+<div id="loading-cover" style="display:none;">
+    <div id="unity-loading-bar">
+        <div id="unity-logo"><script type="text/javascript" style="display:none">
+//<![CDATA[
+window.__mirage2 = {petok:"aCj.QNwGUOfLrCmu67eagpL0xPleX_OUL2kyVMsyHGk-31536000-0"};
+//]]>
+</script>
+<script type="text/javascript" src="https://ajax.cloudflare.com/cdn-cgi/scripts/04b3eb47/cloudflare-static/mirage2.min.js"></script>
+<img data-cfsrc="logo.png" style="display:none;visibility:hidden;"><noscript><img src="logo.png"></noscript></div>
+        <div id="unity-progress-bar-empty" style="display: none;">
+            <div id="unity-progress-bar-full"></div>
+        </div>
+        <div class="spinner"></div>
+    </div>
+</div>
+
+<script>
+    const buildUrl = "Build";
+    const loaderUrl = buildUrl + "/StickmanGameBulletBuild.loader.js";
+    const config = {
+        dataUrl: buildUrl + "/StickmanGameBulletBuild.data",
+        frameworkUrl: buildUrl + "/StickmanGameBulletBuild.framework.js",
+        codeUrl: buildUrl + "/StickmanGameBulletBuild.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "EvilCats",
+        productName: "Stickman vs Huggy Wuggy",
+        productVersion: "0.12",
+    };
+
+    const container = document.querySelector("#unity-container");
+    const canvas = document.querySelector("#unity-canvas");
+    const loadingCover = document.querySelector("#loading-cover");
+    const progressBarEmpty = document.querySelector("#unity-progress-bar-empty");
+    const progressBarFull = document.querySelector("#unity-progress-bar-full");
+    const spinner = document.querySelector('.spinner');
+
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || 1==1) {
+        container.className = "unity-mobile";
+    }
+
+    loadingCover.style.display = "";
+
+    const script = document.createElement("script");
+    var unityI = null;
+    script.src = loaderUrl;
+    script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+            spinner.style.display = "none";
+            progressBarEmpty.style.display = "";
+            progressBarFull.style.width = `${100 * progress}%`;
+        }).then((unityInstance) => {
+            _unityAwaiter.done(unityInstance);
+            unityI = unityInstance;
+            loadingCover.style.display = "none";
+        }).catch((message) => {
+            _unityAwaiter.abort(message);
+            alert(message);
+        });
+    };
+    document.body.appendChild(script);
+
+    document.addEventListener("pointerdown", () => {
+        container.focus();
+        window.focus();
+        canvas.focus();
+    });
+
+</script>
+<script>
+        window.SDK_OPTIONS = {
+            gameId: "a14egcrgj636wtreojldjd5tt7pdb1lc",
+            onEvent: function(a) {
+                switch (a.name) {
+                    case "SDK_GAME_PAUSE":
+                        // pause game logic / mute audio
+                        break;
+                    case "SDK_GAME_START":
+                        // advertisement done, resume game logic and unmute audio
+                        break;
+                    case "SDK_READY":
+                        // when sdk is ready
+                        break;
+                }
+            }
+        };
+        (function(a, b, c) {
+            var d = a.getElementsByTagName(b)[0];
+            a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "./patch/gamemonetize/sdk.js?https://api.gamemonetize.com/sdk.js", d.parentNode.insertBefore(a, d))
+        })(document, "script", "gamemonetize-sdk");
+
+    function google_analytics() {
+        if (typeof sdk !== 'undefined' && sdk.showBanner !== 'undefined') {
+            sdk.showBanner();
+        }
+    };
+
+
+     setTimeout(function() {
+        google_analytics();
+    }, 1000);
+
+ 
+	</script>
+<script>
+(function (a, b, c) {
+   var d = a.getElementsByTagName(b)[0];
+   a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "./patch/gamemonetize/sdk_preload.js?https://api.gamemonetize.com/sdk_preload.js?v=" + Date.now(), d.parentNode.insertBefore(a, d))
+})(document, "script", "gamemonetize-preload-api");
+</script>
+
+
+</body>
+
+</html>
